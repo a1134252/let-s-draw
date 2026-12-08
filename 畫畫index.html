@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="元素翻牌大冒險" />
+  <title>🧪 元素週期表記憶翻牌大冒險｜可愛封面與3D魔術方塊版</title>
+  <!-- 載入圓潤可愛的繁體中文字體與英文圓體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: "Zen Maru Gothic", "Fredoka", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 50%, #fef3c7 100%);
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      margin: 0;
+      padding: 16px;
+      color: #1e293b;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       1. 可愛科學實驗室封面 (Cover Screen)
+       ========================================= */
+    #cover-screen {
+      max-width: 980px;
+      margin: 12px auto;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 36px 28px 42px;
+      box-shadow: 0 20px 50px rgba(244, 114, 182, 0.18), 0 8px 24px rgba(56, 189, 248, 0.15);
+      border: 4px solid #ffffff;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    /* 封面背景裝飾圓點網格 */
+    #cover-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* 漂浮的可愛卡通元素氣泡 */
+    .floating-mascot {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatBob 4s ease-in-out infinite;
+    }
+    .mascot-h {
+      top: 18px;
+      left: 24px;
+      width: 82px;
+      animation-delay: 0s;
+    }
+    .mascot-au {
+      top: 22px;
+      right: 26px;
+      width: 86px;
+      animation-delay: 1.2s;
+    }
+    .mascot-c {
+      bottom: 20px;
+      left: 28px;
+      width: 80px;
+      animation-delay: 0.7s;
+    }
+    .mascot-flask {
+      bottom: 18px;
+      right: 28px;
+      width: 84px;
+      animation-delay: 1.8s;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-12px) rotate(4deg); }
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .cover-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+      color: #854d0e;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(250, 204, 21, 0.35);
+      margin-bottom: 14px;
+      border: 2px solid #fff;
+    }
+
+    /* 修正 iOS Safari 使用 background-clip:text 搭配 filter:drop-shadow 可能導致標題消失的問題 */
+    .cover-title {
+      font-size: clamp(26px, 5vw, 44px);
+      font-weight: 900;
+      margin: 0 0 10px;
+      line-height: 1.25;
+      color: #ec4899;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #0284c7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    .cover-subtitle {
+      font-size: 16px;
+      font-weight: 700;
+      color: #64748b;
+      margin: 0 auto 26px;
+      max-width: 560px;
+      line-height: 1.5;
+    }
+
+    /* 封面設定區塊卡片 */
+    .cover-section {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .cover-section-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #334155;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* 可愛卡片式選擇按鈕組 */
+    .option-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .cute-choice-btn {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #ffffff;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 128px;
+      box-shadow: 0 3px 0 #e2e8f0;
+    }
+
+    .cute-choice-btn:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: 0 6px 0 #bfdbfe;
+    }
+
+    .cute-choice-btn.active {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #3b82f6;
+      color: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #60a5fa;
+    }
+
+    .cute-choice-btn.active.diff-cube2 {
+      background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+      border-color: #9333ea;
+      color: #6b21a8;
+      box-shadow: 0 5px 0 #c084fc;
+    }
+
+    .cute-choice-btn.active.diff-cube3 {
+      background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+      border-color: #e11d48;
+      color: #9f1239;
+      box-shadow: 0 5px 0 #fb7185;
+    }
+
+    .choice-main {
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .choice-sub {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    /* 彈跳光澤「開始實驗」大按鈕 */
+    .start-btn-wrap {
+      margin-top: 24px;
+    }
+
+    .btn-start-adventure {
+      -webkit-appearance: none;
+      appearance: none;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff6b9d 0%, #ff8e53 100%);
+      color: #ffffff;
+      border: 4px solid #ffffff;
+      border-radius: 999px;
+      padding: 16px 42px;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #e11d48, 0 15px 30px rgba(244, 63, 94, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      animation: bounceGentle 2.2s infinite;
+    }
+
+    .btn-start-adventure:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 11px 0 #e11d48, 0 20px 35px rgba(244, 63, 94, 0.45);
+    }
+
+    .btn-start-adventure:active {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 #e11d48;
+    }
+
+    .btn-start-adventure::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: rotate(25deg);
+      animation: shineSweep 3s infinite;
+    }
+
+    @keyframes shineSweep {
+      0% { left: -60%; }
+      35%, 100% { left: 130%; }
+    }
+
+    @keyframes bounceGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* =========================================
+       2. 遊戲主畫面 (Game Wrapper)
+       ========================================= */
+    #chem-game-wrapper {
+      display: none;
+      max-width: 1080px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 24px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+      border: 3px solid #ffffff;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .game-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pool-badge {
+      font-size: 12px;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    select, button.btn-action {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #fff;
+      color: #334155;
+    }
+
+    select:hover, button.btn-action:hover {
+      transform: translateY(-1px);
+    }
+
+    button.btn-home {
+      background: #fdf2f8;
+      color: #db2777;
+      border-color: #fbcfe8;
+    }
+    button.btn-home:hover {
+      background: #fce7f3;
+    }
+
+    button.btn-restart {
+      background: #3b82f6;
+      color: white;
+      border: none;
+    }
+    button.btn-restart:hover {
+      background: #2563eb;
+    }
+
+    button.btn-reveal {
+      background: #f59e0b;
+      color: white;
+      border: none;
+    }
+    button.btn-reveal:hover {
+      background: #d97706;
+    }
+
+    button.btn-play-again {
+      background: #10b981;
+      color: white;
+      border: none;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+      animation: pulse-green 1.6s infinite;
+    }
+    button.btn-play-again:hover {
+      background: #059669;
+    }
+
+    @keyframes pulse-green {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 16px;
+      padding: 0 6px;
+    }
+    .stats-bar span strong {
+      color: #0f172a;
+      font-size: 17px;
+    }
+
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* === 2D 平面網格模式 === */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      -webkit-perspective: 1000px;
+      perspective: 1000px;
+    }
+    .card {
+      height: 94px;
+      position: relative;
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
+      cursor: pointer;
+    }
+    .card.flipped, .card.matched, .card.revealed {
+      -webkit-transform: rotateY(180deg);
+      transform: rotateY(180deg);
+      cursor: default;
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+    .card-back {
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 28px;
+      border: 2px solid #93c5fd;
+      -webkit-transform: rotateY(0deg) translateZ(1px);
+      transform: rotateY(0deg) translateZ(1px);
+    }
+    .card-back:hover {
+      filter: brightness(1.06);
+    }
+    .card-front {
+      background: #ffffff;
+      color: #1e293b;
+      -webkit-transform: rotateY(180deg) translateZ(1px);
+      transform: rotateY(180deg) translateZ(1px);
+      border: 2.5px solid #e2e8f0;
+    }
+    .card.matched .card-front, .cube-card.matched .card-front {
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #22c55e;
+      color: #14532d;
+    }
+    .card.revealed .card-front, .cube-card.revealed .card-front {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+    .card-main-text {
+      font-size: 25px;
+      font-weight: 900;
+    }
+    .card-sub-tag {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    /* === 3D 魔術方塊模式 (修正 iOS Safari 巢狀 preserve-3d 渲染) === */
+    .cube-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+      border-radius: 20px;
+      padding: 20px;
+      min-height: 440px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.65);
+      cursor: grab;
+      touch-action: none;
+    }
+    .cube-stage:active {
+      cursor: grabbing;
+    }
+    .cube-hint {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: #cbd5e1;
+      font-size: 12px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .cube-reset-view {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cube-reset-view:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+    .scene-3d {
+      width: 258px;
+      height: 258px;
+      -webkit-perspective: 1000px;
+      perspective: 1000px;
+      margin: 46px auto 34px;
+    }
+    .rubiks-cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      -webkit-transform: rotateX(-24deg) rotateY(36deg);
+      transform: rotateX(-24deg) rotateY(36deg);
+    }
+    .cube-face {
+      position: absolute;
+      width: 258px;
+      height: 258px;
+      background: #05080f;
+      border: 3px solid #334155;
+      border-radius: 14px;
+      padding: 7px;
+      display: grid;
+      gap: 6px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9);
+      /* 關鍵修正：iOS Safari 必須在父層 .cube-face 加上 preserve-3d，子層卡片才能正常 3D 翻轉 */
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+    .cube-face.grid-2x2 {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 8px;
+      padding: 9px;
+    }
+    .cube-face.grid-3x3 {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 6px;
+      padding: 7px;
+    }
+
+    .face-front  { transform: rotateY(  0deg) translateZ(129px); }
+    .face-back   { transform: rotateY(180deg) translateZ(129px); }
+    .face-right  { transform: rotateY( 90deg) translateZ(129px); }
+    .face-left   { transform: rotateY(-90deg) translateZ(129px); }
+    .face-top    { transform: rotateX( 90deg) translateZ(129px); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(129px); }
+
+    .face-label {
+      position: absolute;
+      bottom: 2px;
+      right: 7px;
+      font-size: 8px;
+      color: rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .cube-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
+      cursor: pointer;
+    }
+    .cube-card.flipped, .cube-card.matched, .cube-card.revealed {
+      -webkit-transform: rotateY(180deg);
+      transform: rotateY(180deg);
+      cursor: default;
+    }
+    .cube-card .card-face {
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+      border: none;
+    }
+    .grid-2x2 .cube-card .card-back { font-size: 24px; }
+    .grid-2x2 .cube-card .card-main-text { font-size: 24px; line-height: 1.15; }
+    .grid-2x2 .cube-card .card-sub-tag { font-size: 11px; margin-top: 2px; }
+
+    .grid-3x3 .cube-card .card-back { font-size: 18px; }
+    .grid-3x3 .cube-card .card-main-text { font-size: 18px; line-height: 1.1; }
+    .grid-3x3 .cube-card .card-sub-tag { font-size: 9px; margin-top: 1px; }
+
+    .face-front  .card-back { background: linear-gradient(135deg, #2563eb, #1e40af); }
+    .face-back   .card-back { background: linear-gradient(135deg, #059669, #065f46); }
+    .face-right  .card-back { background: linear-gradient(135deg, #dc2626, #991b1b); }
+    .face-left   .card-back { background: linear-gradient(135deg, #ea580c, #9a3412); }
+    .face-top    .card-back { background: linear-gradient(135deg, #eab308, #a16207); }
+    .face-bottom .card-back { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+
+    /* === 右側元素詳情百科面板 === */
+    .info-panel {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      min-height: 360px;
+      border: 2px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+    }
+    .info-placeholder {
+      margin: auto;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 15px;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+    .element-badge {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+      margin-bottom: 14px;
+    }
+    .periodic-box {
+      width: 74px;
+      height: 74px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+      flex-shrink: 0;
+    }
+    .periodic-num { font-size: 12px; opacity: 0.9; font-weight: 700; }
+    .periodic-sym { font-size: 28px; font-weight: 900; line-height: 1.1; }
+    .periodic-mass { font-size: 10px; opacity: 0.85; }
+    .element-titles h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .element-titles .en-name {
+      font-size: 14px;
+      color: #64748b;
+      font-weight: 700;
+    }
+    .category-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+    .element-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #334155;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-left: 4px solid #10b981;
+    }
+    .matched-history {
+      margin-top: 16px;
+    }
+    .matched-history-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .history-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 140px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .history-tag {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .history-tag:hover {
+      background: #dcfce7;
+      border-color: #22c55e;
+    }
+
+    /* 手機與平板響應式微調 */
+    @media (max-width: 840px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+      .floating-mascot {
+        width: 56px;
+        opacity: 0.7;
+      }
+    }
+    @media (max-width: 520px) {
+      body { padding: 10px; }
+      #cover-screen { padding: 26px 16px 32px; border-radius: 24px; }
+      #chem-game-wrapper { padding: 14px; border-radius: 18px; }
+      .board { gap: 8px; }
+      .card { height: 78px; }
+      .card-main-text { font-size: 20px; }
+      .cute-choice-btn { min-width: 112px; padding: 9px 12px; }
+      .btn-start-adventure { padding: 14px 30px; font-size: 18px; }
+      .cube-stage { min-height: 390px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       可愛科學實驗室封面 (Cover Screen)
+       ========================================= -->
+  <div id="cover-screen">
+    <!-- 左上角：微笑小氫原子 H -->
+    <svg class="floating-mascot mascot-h" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="#bae6fd" stroke="#38bdf8" stroke-width="4"/>
+      <ellipse cx="50" cy="50" rx="46" ry="16" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6 4" transform="rotate(-25 50 50)"/>
+      <circle cx="88" cy="34" r="5" fill="#facc15"/>
+      <circle cx="38" cy="46" r="4" fill="#0f172a"/>
+      <circle cx="62" cy="46" r="4" fill="#0f172a"/>
+      <circle cx="31" cy="53" r="4.5" fill="#f472b6" opacity="0.6"/>
+      <circle cx="69" cy="53" r="4.5" fill="#f472b6" opacity="0.6"/>
+      <path d="M 43 56 Q 50 64 57 56" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="50" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">1 H</text>
+    </svg>
+
+    <!-- 右上角：發光金原子 Au -->
+    <svg class="floating-mascot mascot-au" viewBox="0 0 100 100">
+      <circle cx="50" cy="52" r="38" fill="#fef08a" stroke="#eab308" stroke-width="4"/>
+      <path d="M 50 6 L 54 16 L 64 16 L 56 22 L 59 32 L 50 26 L 41 32 L 44 22 L 36 16 L 46 16 Z" fill="#f59e0b"/>
+      <circle cx="38" cy="50" r="4" fill="#422006"/>
+      <circle cx="62" cy="50" r="4" fill="#422006"/>
+      <circle cx="31" cy="57" r="4.5" fill="#fb7185" opacity="0.65"/>
+      <circle cx="69" cy="57" r="4.5" fill="#fb7185" opacity="0.65"/>
+      <path d="M 44 59 Q 50 66 56 59" fill="none" stroke="#422006" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="50" y="79" text-anchor="middle" font-size="14" font-weight="900" fill="#854d0e">79 Au</text>
+    </svg>
+
+    <!-- 左下角：戴眼鏡的碳原子 C -->
+    <svg class="floating-mascot mascot-c" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="38" fill="#e9d5ff" stroke="#a855f7" stroke-width="4"/>
+      <circle cx="37" cy="48" r="10" fill="#ffffff" stroke="#581c87" stroke-width="3"/>
+      <circle cx="63" cy="48" r="10" fill="#ffffff" stroke="#581c87" stroke-width="3"/>
+      <line x1="47" y1="48" x2="53" y2="48" stroke="#581c87" stroke-width="3"/>
+      <circle cx="37" cy="48" r="3.5" fill="#3b0764"/>
+      <circle cx="63" cy="48" r="3.5" fill="#3b0764"/>
+      <path d="M 44 64 Q 50 70 56 64" fill="none" stroke="#581c87" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="50" y="28" text-anchor="middle" font-size="15" font-weight="900" fill="#6b21a8">6 C</text>
+    </svg>
+
+    <!-- 右下角：冒泡泡的可愛燒瓶 -->
+    <svg class="floating-mascot mascot-flask" viewBox="0 0 100 100">
+      <circle cx="44" cy="14" r="5" fill="#f472b6"/>
+      <circle cx="58" cy="20" r="4" fill="#38bdf8"/>
+      <path d="M 42 28 L 42 44 L 22 78 Q 18 86 28 86 L 72 86 Q 82 86 78 78 L 58 44 L 58 28 Z" fill="#ffffff" stroke="#ec4899" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 28 68 L 72 68 L 76 78 Q 78 83 71 83 L 29 83 Q 22 83 24 78 Z" fill="#fbcfe8"/>
+      <rect x="38" y="24" width="24" height="6" rx="3" fill="#f472b6"/>
+      <circle cx="43" cy="64" r="3.2" fill="#831843"/>
+      <circle cx="57" cy="64" r="3.2" fill="#831843"/>
+      <path d="M 46 70 Q 50 75 54 70" fill="none" stroke="#831843" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <div class="cover-content">
+      <div class="cover-pill">✨ 趣味化學實驗室 × 3D空間記憶挑戰</div>
+      <h1 class="cover-title">🧪 元素週期表記憶翻牌大冒險</h1>
+      <p class="cover-subtitle">
+        從經典 2D 翻牌到 360° 旋轉 3D 魔術方塊，邊玩邊記全 A 族與過渡金屬共 54 種化學元素！
+      </p>
+
+      <!-- 步驟 1：選擇練習題庫 -->
+      <div class="cover-section">
+        <div class="cover-section-title">📚 第一步：選擇元素題庫範圍</div>
+        <div class="option-grid" id="cover-pool-options">
+          <button type="button" class="cute-choice-btn active" data-pool="all" onclick="selectCoverPool('all')">
+            <span class="choice-main">🌈 全部題庫</span>
+            <span class="choice-sub">54 種元素隨機混抽</span>
+          </button>
+          <button type="button" class="cute-choice-btn" data-pool="groupA" onclick="selectCoverPool('groupA')">
+            <span class="choice-main">🏛️ 僅限 A 族元素</span>
+            <span class="choice-sub">1A ~ 8A 族 (44 種)</span>
+          </button>
+          <button type="button" class="cute-choice-btn" data-pool="trans" onclick="selectCoverPool('trans')">
+            <span class="choice-main">⚙️ 21~30 號過渡金屬</span>
+            <span class="choice-sub">鈧到鋅核心金屬 (10 種)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 步驟 2：選擇挑戰難度 -->
+      <div class="cover-section">
+        <div class="cover-section-title">🎮 第二步：選擇挑戰難度模式</div>
+        <div class="option-grid" id="cover-diff-options">
+          <button type="button" class="cute-choice-btn" data-diff="4" onclick="selectCoverDiff('4')">
+            <span class="choice-main">🟢 簡單模式</span>
+            <span class="choice-sub">2D 平面 4 組 (8 張)</span>
+          </button>
+          <button type="button" class="cute-choice-btn active" data-diff="6" onclick="selectCoverDiff('6')">
+            <span class="choice-main">🟡 普通模式</span>
+            <span class="choice-sub">2D 平面 6 組 (12 張)</span>
+          </button>
+          <button type="button" class="cute-choice-btn" data-diff="8" onclick="selectCoverDiff('8')">
+            <span class="choice-main">🔴 困難模式</span>
+            <span class="choice-sub">2D 平面 8 組 (16 張)</span>
+          </button>
+          <button type="button" class="cute-choice-btn diff-cube2" data-diff="cube12" onclick="selectCoverDiff('cube12')">
+            <span class="choice-main">🧊 超級難：魔方 2×2</span>
+            <span class="choice-sub">3D 六面 12 組 (24 張)</span>
+          </button>
+          <button type="button" class="cute-choice-btn diff-cube3" data-diff="cube27" onclick="selectCoverDiff('cube27')">
+            <span class="choice-main">🔥 真的好難：魔方 3×3</span>
+            <span class="choice-sub">3D 六面 27 組 (54 張)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="start-btn-wrap">
+        <button type="button" class="btn-start-adventure" onclick="startGameFromCover()">
+          🚀 開始實驗（進入遊戲）
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       遊戲主畫面 (Game Wrapper)
+       ========================================= -->
+  <div id="chem-game-wrapper">
+    <div class="top-bar">
+      <div class="game-title">
+        🧪 元素週期表記憶翻牌
+        <span class="pool-badge">題庫：全A族 + 21~30號 (54種)</span>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn-action btn-home" onclick="returnToCover()">🏠 回到可愛封面</button>
+        <select id="pool-filter" onchange="initGame()">
+          <option value="all" selected>📚 全部題庫 (54種隨機)</option>
+          <option value="groupA">🏛️ 僅限 A 族元素 (44種)</option>
+          <option value="trans">⚙️ 僅限 21~30 號過渡金屬 (10種)</option>
+        </select>
+        <select id="difficulty-select" onchange="initGame()">
+          <option value="4">🟢 簡單 (4組 / 8張)</option>
+          <option value="6" selected>🟡 普通 (6組 / 12張)</option>
+          <option value="8">🔴 困難 (8組 / 16張)</option>
+          <option value="cube12">🧊 超級難：魔方 2×2 (12組 / 24張)</option>
+          <option value="cube27">🔥 真的好難：魔方 3×3 (27組 / 54張)</option>
+        </select>
+        <button type="button" class="btn-action btn-restart" onclick="initGame()">🔄 重新洗牌抽題</button>
+        <button type="button" id="reveal-btn" class="btn-action btn-reveal" onclick="revealAllAnswers()">👀 翻不出來／公布答案</button>
+        <button type="button" id="play-again-btn" class="btn-action btn-play-again" style="display: none;" onclick="initGame()">✨ 再玩一次</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <span>翻牌步數：<strong id="move-count">0</strong> 步</span>
+      <span>配對進度：<strong id="match-count">0</strong> / <strong id="total-pairs">6</strong> 組</span>
+      <span id="status-msg" style="color: #2563eb;">點擊卡片開始配對！</span>
+    </div>
+
+    <div class="main-layout">
+      <!-- 2D 平面模式畫布 -->
+      <div class="board" id="game-board"></div>
+
+      <!-- 3D 魔術方塊模式畫布 (支援 2x2 與 3x3) -->
+      <div class="cube-stage" id="cube-stage">
+        <div class="cube-hint">
+          <span id="cube-hint-text">🖱️ 按住拖曳可 360° 自由旋轉魔方｜點擊方格翻牌</span>
+          <button type="button" class="cube-reset-view" onclick="resetCubeView()">🧭 重設視角</button>
+        </div>
+        <div class="scene-3d">
+          <div class="rubiks-cube" id="rubiks-cube">
+            <div class="cube-face face-front" id="face-0"><span class="face-label">FRONT</span></div>
+            <div class="cube-face face-back" id="face-1"><span class="face-label">BACK</span></div>
+            <div class="cube-face face-right" id="face-2"><span class="face-label">RIGHT</span></div>
+            <div class="cube-face face-left" id="face-3"><span class="face-label">LEFT</span></div>
+            <div class="cube-face face-top" id="face-4"><span class="face-label">TOP</span></div>
+            <div class="cube-face face-bottom" id="face-5"><span class="face-label">BOTTOM</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側元素知識圖鑑 -->
+      <div class="info-panel" id="info-panel">
+        <div class="info-placeholder" id="info-placeholder">
+          <div style="font-size: 36px; margin-bottom: 8px;">🔬</div>
+          成功配對一組元素後<br>這裡將顯示該元素的<strong>完整名稱、族別與化學性質</strong>！
+        </div>
+        <div id="element-detail" style="display: none;"></div>
+        <div class="matched-history" id="history-section" style="display: none;">
+          <div class="matched-history-title">已解鎖元素（點擊可回顧性質）：</div>
+          <div class="history-tags" id="history-tags"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALL_ELEMENTS = [
+      // --- 1A 族 ---
+      { symbol: "H", name: "氫", en: "Hydrogen", num: 1, mass: "1.008", group: "1A族 (非金屬)", desc: "宇宙中最豐富的元素，常溫下為無色無味、極易燃的氣體，也是水與有機化合物的組成基礎。" },
+      { symbol: "Li", name: "鋰", en: "Lithium", num: 3, mass: "6.94", group: "1A族 (鹼金屬)", desc: "最輕的金屬元素，質地柔軟且反應性極高，需保存於礦物油中，是現代鋰離子電池的核心材料。" },
+      { symbol: "Na", name: "鈉", en: "Sodium", num: 11, mass: "22.990", group: "1A族 (鹼金屬)", desc: "銀白色軟金屬，遇水劇烈反應產生氫氣與熱，自然界中多以食鹽（氯化鈉）形式存在。" },
+      { symbol: "K", name: "鉀", en: "Potassium", num: 19, mass: "39.098", group: "1A族 (鹼金屬)", desc: "化學性質比鈉更活潑，遇水即燃；鉀離子對人體神經傳導與肌肉收縮至關重要。" },
+      { symbol: "Rb", name: "銣", en: "Rubidium", num: 37, mass: "85.468", group: "1A族 (鹼金屬)", desc: "質軟且極活潑的銀白色鹼金屬，在空氣中易自燃，常用於製造精準的銣原子鐘與光電管。" },
+      { symbol: "Cs", name: "銫", en: "Caesium", num: 55, mass: "132.91", group: "1A族 (鹼金屬)", desc: "穩定元素中金屬性最強、極易失去電子的元素，熔點僅 28.5°C，是國際時間標準「銫原子鐘」的核心。" },
+      { symbol: "Fr", name: "鍅", en: "Francium", num: 87, mass: "(223)", group: "1A族 (鹼金屬)", desc: "具強放射性且極度稀有的鹼金屬，半衰期最長僅約 22 分鐘，自然界中僅微量存在於鈾礦中。" },
+      // --- 2A 族 ---
+      { symbol: "Be", name: "鈹", en: "Beryllium", num: 4, mass: "9.0122", group: "2A族 (鹼土金屬)", desc: "質輕、高熔點且堅硬的鋼灰色金屬，能穿透 X 光，常用於航太結構與 X 光機窗口（但粉塵具劇毒）。" },
+      { symbol: "Mg", name: "鎂", en: "Magnesium", num: 12, mass: "24.305", group: "2A族 (鹼土金屬)", desc: "質輕的銀白色金屬，燃燒時發出極耀眼的白光（用於煙火與信號彈），也是葉綠素的核心原子。" },
+      { symbol: "Ca", name: "鈣", en: "Calcium", num: 20, mass: "40.078", group: "2A族 (鹼土金屬)", desc: "人體內含量最豐富的金屬，構成骨骼與牙齒，也是石灰岩、大理石與建築水泥的重要成分。" },
+      { symbol: "Sr", name: "鍶", en: "Strontium", num: 38, mass: "87.62", group: "2A族 (鹼土金屬)", desc: "性質與鈣相似的活潑金屬，燃燒時會產生鮮豔的深紅色火焰，是製造紅色煙火的主要原料。" },
+      { symbol: "Ba", name: "鋇", en: "Barium", num: 56, mass: "137.33", group: "2A族 (鹼土金屬)", desc: "焰色反應呈黃綠色；硫酸鋇不溶於水與胃酸，醫學上常用作消化道 X 光攝影的顯影劑（鋇餐）。" },
+      { symbol: "Ra", name: "鐳", en: "Radium", num: 88, mass: "(226)", group: "2A族 (鹼土金屬)", desc: "由居禮夫婦發現的強放射性元素，衰變時會發出微弱藍光，過去曾用於夜光塗料與早期癌症治療。" },
+      // --- 3A 族 ---
+      { symbol: "B", name: "硼", en: "Boron", num: 5, mass: "10.81", group: "3A族 (類金屬)", desc: "硬度極高的類金屬，常用於製造耐熱玻璃（硼矽酸玻璃）、清潔劑（硼砂）及核反應爐的控制棒。" },
+      { symbol: "Al", name: "鋁", en: "Aluminium", num: 13, mass: "26.982", group: "3A族 (貧金屬)", desc: "地殼中含量最多的金屬，質輕且表面易形成緻密氧化膜抗腐蝕，廣泛用於航太、門窗與飲料罐。" },
+      { symbol: "Ga", name: "鎵", en: "Gallium", num: 31, mass: "69.723", group: "3A族 (貧金屬)", desc: "熔點僅 29.76°C，放在掌心就會融化成液態金屬；砷化鎵是製造高速晶片與 LED 的重要半導體。" },
+      { symbol: "In", name: "銦", en: "Indium", num: 49, mass: "114.82", group: "3A族 (貧金屬)", desc: "質地極軟、可用指甲刮出痕跡的銀白色金屬，氧化銦錫（ITO）是觸控螢幕與液晶面板的關鍵導電膜。" },
+      { symbol: "Tl", name: "鉈", en: "Thallium", num: 81, mass: "204.38", group: "3A族 (貧金屬)", desc: "外觀似鉛的柔軟重金屬，其化合物無色無味但具劇毒，過去曾被用作殺鼠劑與光學玻璃添加劑。" },
+      // --- 4A 族 ---
+      { symbol: "C", name: "碳", en: "Carbon", num: 6, mass: "12.011", group: "4A族 (非金屬)", desc: "所有有機生命化學的骨架，具有鑽石（極硬絕緣）、石墨（柔軟導電）與石墨烯等多種同素異形體。" },
+      { symbol: "Si", name: "矽", en: "Silicon", num: 14, mass: "28.085", group: "4A族 (類金屬)", desc: "地殼中含量第二高的元素，具備優異半導體特性，是現代電腦晶片、積體電路與太陽能電池的基石。" },
+      { symbol: "Ge", name: "鍺", en: "Germanium", num: 32, mass: "72.630", group: "4A族 (類金屬)", desc: "灰白色類金屬半導體，早期電晶體的核心材料，現廣泛用於光纖通訊系統與紅外線光學鏡頭。" },
+      { symbol: "Sn", name: "錫", en: "Tin", num: 50, mass: "118.71", group: "4A族 (貧金屬)", desc: "抗腐蝕性佳的低熔點金屬，常鍍在鐵皮表面防鏽（馬口鐵），也是電子電路焊接（焊錫）與青銅的原料。" },
+      { symbol: "Pb", name: "鉛", en: "Lead", num: 82, mass: "207.2", group: "4A族 (貧金屬)", desc: "密度大、質軟的重金屬，能有效阻擋 X 射線與核輻射，廣泛用於汽車鉛酸蓄電池與防輻射護具。" },
+      // --- 5A 族 ---
+      { symbol: "N", name: "氮", en: "Nitrogen", num: 7, mass: "14.007", group: "5A族 (非金屬)", desc: "佔地球大氣約 78%，常溫下極穩定，是蛋白質與 DNA 的必要元素，液態氮常用作超低溫冷凍劑。" },
+      { symbol: "P", name: "磷", en: "Phosphorus", num: 15, mass: "30.974", group: "5A族 (非金屬)", desc: "有白磷（劇毒易自燃）與紅磷（用於火柴盒擦面）等形態，也是骨骼、細胞膜與 DNA 的重要成分。" },
+      { symbol: "As", name: "砷", en: "Arsenic", num: 33, mass: "74.922", group: "5A族 (類金屬)", desc: "俗稱砒霜（三氧化二砷）的劇毒元素，但在現代工業中可作為半導體摻雜劑（砷化鎵）與合金強化劑。" },
+      { symbol: "Sb", name: "銻", en: "Antimony", num: 51, mass: "121.76", group: "5A族 (類金屬)", desc: "具有「冷脹熱縮」特性的銀白色類金屬，常用於製造防火阻燃劑、鉛酸電池硬化合金與半導體材料。" },
+      { symbol: "Bi", name: "鉍", en: "Bismuth", num: 83, mass: "208.98", group: "5A族 (貧金屬)", desc: "重金屬中罕見的無毒元素，結晶時表面會形成絢麗的彩虹氧化膜，常用於胃藥（次水楊酸鉍）與低熔點合金。" },
+      // --- 6A 族 ---
+      { symbol: "O", name: "氧", en: "Oxygen", num: 8, mass: "15.999", group: "6A族 (非金屬)", desc: "佔地球大氣約 21%，助燃且是生物呼吸作用不可或缺的元素，在地殼中重量百分比居所有元素之首。" },
+      { symbol: "S", name: "硫", en: "Sulfur", num: 16, mass: "32.06", group: "6A族 (非金屬)", desc: "常溫下為淡黃色脆性固體（常見於火山口），用於製造硫酸、火藥、橡膠硫化加工與殺菌劑。" },
+      { symbol: "Se", name: "硒", en: "Selenium", num: 34, mass: "78.971", group: "6A族 (非金屬)", desc: "具有光電導性（照光時導電度大增），可用於影印機感光鼓與太陽能電池，也是人體必需的微量抗氧化元素。" },
+      { symbol: "Te", name: "碲", en: "Tellurium", num: 52, mass: "127.60", group: "6A族 (類金屬)", desc: "稀有的銀白色類金屬，碲化鎘（CdTe）是高效能薄膜太陽能電池的關鍵材料，也用於可重寫光碟。" },
+      { symbol: "Po", name: "釙", en: "Polonium", num: 84, mass: "(209)", group: "6A族 (類金屬)", desc: "居禮夫人為紀念祖國波蘭而命名的強放射性元素，釋放高能量 α 粒子，曾用於太空探測器的熱源。" },
+      // --- 7A 族 ---
+      { symbol: "F", name: "氟", en: "Fluorine", num: 9, mass: "18.998", group: "7A族 (鹵素)", desc: "電負度最高、化學反應性最強的淡黃色劇毒氣體，微量氟化物可預防蛀牙，也是鐵氟龍不沾鍋的成分。" },
+      { symbol: "Cl", name: "氯", en: "Chlorine", num: 17, mass: "35.45", group: "7A族 (鹵素)", desc: "黃綠色、具強烈刺激性氣味的有毒氣體，氧化力強，廣泛用於自來水消毒、漂白水與 PVC 塑膠製造。" },
+      { symbol: "Br", name: "溴", en: "Bromine", num: 35, mass: "79.904", group: "7A族 (鹵素)", desc: "常溫下唯一呈「液態」的非金屬元素，為深紅棕色揮發性液體，用於阻燃劑、農業燻蒸劑與照相底片。" },
+      { symbol: "I", name: "碘", en: "Iodine", num: 53, mass: "126.90", group: "7A族 (鹵素)", desc: "紫黑色具金屬光澤的固體，加熱易直接昇華成紫色蒸氣；碘酒可消毒，也是人體合成甲狀腺素的必需元素。" },
+      { symbol: "At", name: "砈", en: "Astatine", num: 85, mass: "(210)", group: "7A族 (鹵素)", desc: "地殼中最稀有的天然放射性元素之一，所有同位素都極不穩定，目前正在研究用於標靶癌症放射治療。" },
+      // --- 8A 族 ---
+      { symbol: "He", name: "氦", en: "Helium", num: 2, mass: "4.0026", group: "8A族 (惰性氣體)", desc: "密度極低的無色惰性氣體，不易燃且沸點最低（-268.9°C），用於填充氣球、飛船及核磁共振（MRI）超導冷卻。" },
+      { symbol: "Ne", name: "氖", en: "Neon", num: 10, mass: "20.180", group: "8A族 (惰性氣體)", desc: "通電時會在低壓放電管中發出耀眼的紅橙色光芒，是招牌霓虹燈（Neon Sign）與氦氖雷射的核心氣體。" },
+      { symbol: "Ar", name: "氬", en: "Argon", num: 18, mass: "39.948", group: "8A族 (惰性氣體)", desc: "地球大氣中含量最多的惰性氣體（約佔 0.93%），常用作金屬焊接時的保護氣體與白熾燈泡內的填充氣。" },
+      { symbol: "Kr", name: "氪", en: "Krypton", num: 36, mass: "83.798", group: "8A族 (惰性氣體)", desc: "放電時發出明亮白光的惰性氣體，常用於機場跑道高強度閃光燈、攝影閃光燈與節能雙層玻璃隔熱層。" },
+      { symbol: "Xe", name: "氙", en: "Xenon", num: 54, mass: "131.29", group: "8A族 (惰性氣體)", desc: "極少數能與氟、氧形成穩定化合物的重惰性氣體，用於汽車高亮度氙氣頭燈（HID）、電影放映燈與太空離子推進器。" },
+      { symbol: "Rn", name: "氡", en: "Radon", num: 86, mass: "(222)", group: "8A族 (惰性氣體)", desc: "無色無味的放射性惰性氣體，由土壤與岩石中的鈾/鐳衰變產生，若在密閉地下室累積過高會危害肺部健康。" },
+      // --- 原子序 21 ~ 30 ---
+      { symbol: "Sc", name: "鈧", en: "Scandium", num: 21, mass: "44.956", group: "3B族 (過渡金屬)", desc: "質輕的銀白色稀土過渡金屬，加入鋁合金中可大幅提升強度與耐熱性，常用於航太器材與高階自行車架。" },
+      { symbol: "Ti", name: "鈦", en: "Titanium", num: 22, mass: "47.867", group: "4B族 (過渡金屬)", desc: "強度高、重量輕且極耐海水腐蝕的「太空金屬」，生物相容性極佳，廣泛用於飛機引擎、人工關節與植牙。" },
+      { symbol: "V", name: "釩", en: "Vanadium", num: 23, mass: "50.942", group: "5B族 (過渡金屬)", desc: "能形成多種鮮豔色彩（紫、綠、藍、黃）不同氧化態離子的金屬，加入鋼鐵中可製成高韌性的工具鋼與彈簧。" },
+      { symbol: "Cr", name: "鉻", en: "Chromium", num: 24, mass: "51.996", group: "6B族 (過渡金屬)", desc: "硬度極高且具鏡面光澤的銀白色金屬，是不鏽鋼防鏽的核心添加元素，也常用於汽車零件表面鍍鉻。" },
+      { symbol: "Mn", name: "錳", en: "Manganese", num: 25, mass: "54.938", group: "7B族 (過渡金屬)", desc: "煉鋼工業不可或缺的脫氧劑與耐磨合金元素（如鐵軌鋼），二氧化錳則是乾電池內部的常見正極材料。" },
+      { symbol: "Fe", name: "鐵", en: "Iron", num: 26, mass: "55.845", group: "8B族 (過渡金屬)", desc: "人類文明最核心的結構金屬（煉鋼原料），具鐵磁性，但在潮濕空氣中易生鏽；也是人體血紅素攜帶氧氣的關鍵。" },
+      { symbol: "Co", name: "鈷", en: "Cobalt", num: 27, mass: "58.933", group: "8B族 (過渡金屬)", desc: "具鐵磁性的硬質金屬，自古用作深藍色顏料（鈷藍），現代則為電動車鋰電池正極與耐高溫超合金的重要原料。" },
+      { symbol: "Ni", name: "鎳", en: "Nickel", num: 28, mass: "58.693", group: "8B族 (過渡金屬)", desc: "耐腐蝕且具磁性的銀白色金屬，廣泛用於鑄造硬幣、不鏽鋼、電鍍防鏽層以及鎳氫與三元鋰電池。" },
+      { symbol: "Cu", name: "銅", en: "Copper", num: 29, mass: "63.546", group: "1B族 (過渡金屬)", desc: "具獨特紅橙色光澤的金屬，導電與導熱性極佳，廣泛用於電線電纜、馬達線圈以及青銅、黃銅合金。" },
+      { symbol: "Zn", name: "鋅", en: "Zinc", num: 30, mass: "65.38", group: "2B族 (過渡金屬)", desc: "常鍍在鋼鐵表面防止生鏽（鍍鋅鋼板），也是乾電池外殼、黃銅合金以及人體免疫系統運作必需的微量元素。" }
+    ];
+
+    let selectedCoverPool = 'all';
+    let selectedCoverDiff = '6';
+
+    let flippedCards = [];
+    let matchedCount = 0;
+    let totalPairs = 6;
+    let moves = 0;
+    let lockBoard = false;
+    let gameEnded = false;
+    let currentSelectedElements = [];
+    let unlockedElements = [];
+
+    // 3D 魔方旋轉控制變數
+    let rotX = -24;
+    let rotY = 36;
+    let isDragging = false;
+    let hasMoved = false;
+    let startX = 0;
+    let startY = 0;
+
+    function selectCoverPool(poolVal) {
+      selectedCoverPool = poolVal;
+      document.querySelectorAll('#cover-pool-options .cute-choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.pool === poolVal);
+      });
+    }
+
+    function selectCoverDiff(diffVal) {
+      selectedCoverDiff = diffVal;
+      document.querySelectorAll('#cover-diff-options .cute-choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.diff === diffVal);
+      });
+
+      if (diffVal === 'cube27' && selectedCoverPool !== 'all') {
+        selectCoverPool('all');
+      } else if (diffVal === 'cube12' && selectedCoverPool === 'trans') {
+        selectCoverPool('all');
+      }
+    }
+
+    function startGameFromCover() {
+      document.getElementById('pool-filter').value = selectedCoverPool;
+      document.getElementById('difficulty-select').value = selectedCoverDiff;
+
+      document.getElementById('cover-screen').style.display = 'none';
+      document.getElementById('chem-game-wrapper').style.display = 'block';
+      initGame();
+    }
+
+    function returnToCover() {
+      selectCoverPool(document.getElementById('pool-filter').value);
+      selectCoverDiff(document.getElementById('difficulty-select').value);
+
+      document.getElementById('chem-game-wrapper').style.display = 'none';
+      document.getElementById('cover-screen').style.display = 'block';
+    }
+
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function resetCubeView() {
+      rotX = -24;
+      rotY = 36;
+      updateCubeTransform();
+    }
+
+    function updateCubeTransform() {
+      const cube = document.getElementById('rubiks-cube');
+      if (cube) {
+        const t = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        cube.style.webkitTransform = t;
+        cube.style.transform = t;
+      }
+    }
+
+    // 修正 iOS / iPadOS 觸控拖曳魔方時不會誤觸整個網頁捲動
+    (function setupCubeDrag() {
+      const stage = document.getElementById('cube-stage');
+
+      const onPointerDown = (e) => {
+        if (e.target.tagName === 'BUTTON') return;
+        isDragging = true;
+        hasMoved = false;
+        const point = e.touches ? e.touches[0] : e;
+        startX = point.clientX;
+        startY = point.clientY;
+      };
+
+      const onPointerMove = (e) => {
+        if (!isDragging) return;
+        // 在 iPhone / iPad 拖曳魔方時阻止瀏覽器捲動畫面
+        if (e.cancelable) e.preventDefault();
+
+        const point = e.touches ? e.touches[0] : e;
+        const deltaX = point.clientX - startX;
+        const deltaY = point.clientY - startY;
+
+        if (Math.abs(deltaX) > 4 || Math.abs(deltaY) > 4) {
+          hasMoved = true;
+        }
+
+        rotY += deltaX * 0.65;
+        rotX -= deltaY * 0.65;
+        updateCubeTransform();
+
+        startX = point.clientX;
+        startY = point.clientY;
+      };
+
+      const onPointerUp = () => {
+        isDragging = false;
+      };
+
+      stage.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+
+      stage.addEventListener('touchstart', onPointerDown, { passive: true });
+      stage.addEventListener('touchmove', onPointerMove, { passive: false });
+      window.addEventListener('touchend', onPointerUp);
+      window.addEventListener('touchcancel', onPointerUp);
+    })();
+
+    function initGame() {
+      const modeVal = document.getElementById('difficulty-select').value;
+      const isCube2x2 = (modeVal === 'cube12');
+      const isCube3x3 = (modeVal === 'cube27');
+      const isCubeMode = isCube2x2 || isCube3x3;
+
+      if (isCube2x2) {
+        totalPairs = 12;
+      } else if (isCube3x3) {
+        totalPairs = 27;
+      } else {
+        totalPairs = parseInt(modeVal, 10);
+      }
+
+      const poolSelect = document.getElementById('pool-filter');
+      let poolMode = poolSelect.value;
+
+      if (isCube3x3 && poolMode !== 'all') {
+        poolMode = 'all';
+        poolSelect.value = 'all';
+      } else if (isCube2x2 && poolMode === 'trans') {
+        poolMode = 'all';
+        poolSelect.value = 'all';
+      }
+
+      let candidatePool = ALL_ELEMENTS;
+      if (poolMode === 'groupA') {
+        candidatePool = ALL_ELEMENTS.filter(el => el.group.includes('A族'));
+      } else if (poolMode === 'trans') {
+        candidatePool = ALL_ELEMENTS.filter(el => el.num >= 21 && el.num <= 30);
+      }
+
+      flippedCards = [];
+      matchedCount = 0;
+      moves = 0;
+      lockBoard = false;
+      gameEnded = false;
+      unlockedElements = [];
+
+      document.getElementById('reveal-btn').style.display = 'inline-block';
+      document.getElementById('play-again-btn').style.display = 'none';
+
+      document.getElementById('move-count').innerText = '0';
+      document.getElementById('match-count').innerText = '0';
+      document.getElementById('total-pairs').innerText = totalPairs;
+
+      if (isCube2x2) {
+        document.getElementById('status-msg').innerText = '🧊 超級難 2×2 魔方：6面共24格 (12組)，拖曳旋轉挑戰！';
+        document.getElementById('status-msg').style.color = '#7c3aed';
+      } else if (isCube3x3) {
+        document.getElementById('status-msg').innerText = '🔥 真的好難 3×3 魔方：6面共54格 (27組)，拖曳旋轉挑戰全破！';
+        document.getElementById('status-msg').style.color = '#dc2626';
+      } else {
+        document.getElementById('status-msg').innerText = '已重新隨機抽題！請開始配對';
+        document.getElementById('status-msg').style.color = '#2563eb';
+      }
+
+      document.getElementById('info-placeholder').style.display = 'block';
+      document.getElementById('element-detail').style.display = 'none';
+      document.getElementById('history-section').style.display = 'none';
+      document.getElementById('history-tags').innerHTML = '';
+
+      currentSelectedElements = shuffle(candidatePool).slice(0, totalPairs);
+      let deck = [];
+      currentSelectedElements.forEach(el => {
+        deck.push({ id: el.symbol, text: el.symbol, tag: '符號', data: el });
+        deck.push({ id: el.symbol, text: el.name, tag: '中文', data: el });
+      });
+      deck = shuffle(deck);
+
+      const board2D = document.getElementById('game-board');
+      const stage3D = document.getElementById('cube-stage');
+
+      if (isCubeMode) {
+        board2D.style.display = 'none';
+        stage3D.style.display = 'flex';
+        resetCubeView();
+
+        const cardsPerFace = isCube2x2 ? 4 : 9;
+        const gridClass = isCube2x2 ? 'grid-2x2' : 'grid-3x3';
+        document.getElementById('cube-hint-text').innerText = isCube2x2
+          ? '👆 手指拖曳可 360° 旋轉 2×2 魔方｜點擊方格翻牌'
+          : '👆 手指拖曳可 360° 旋轉 3×3 魔方｜點擊方格翻牌';
+
+        for (let f = 0; f < 6; f++) {
+          const faceDiv = document.getElementById(`face-${f}`);
+          const labelSpan = faceDiv.querySelector('.face-label');
+
+          faceDiv.classList.remove('grid-2x2', 'grid-3x3');
+          faceDiv.classList.add(gridClass);
+
+          faceDiv.innerHTML = '';
+          faceDiv.appendChild(labelSpan);
+
+          const faceCards = deck.slice(f * cardsPerFace, (f + 1) * cardsPerFace);
+          faceCards.forEach(cardData => {
+            const card = document.createElement('div');
+            card.className = 'cube-card';
+            card.dataset.id = cardData.id;
+            card.innerHTML = `
+              <div class="card-face card-back">⚛️</div>
+              <div class="card-face card-front">
+                <div class="card-main-text">${cardData.text}</div>
+                <div class="card-sub-tag">${cardData.tag}</div>
+              </div>
+            `;
+            card.addEventListener('click', () => {
+              if (hasMoved) return;
+              flipCard(card, cardData.data);
+            });
+            faceDiv.appendChild(card);
+          });
+        }
+      } else {
+        stage3D.style.display = 'none';
+        board2D.style.display = 'grid';
+        board2D.innerHTML = '';
+
+        deck.forEach(cardData => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.dataset.id = cardData.id;
+          card.innerHTML = `
+            <div class="card-face card-back">⚛️</div>
+            <div class="card-face card-front">
+              <div class="card-main-text">${cardData.text}</div>
+              <div class="card-sub-tag">${cardData.tag}</div>
+            </div>
+          `;
+          card.addEventListener('click', () => flipCard(card, cardData.data));
+          board2D.appendChild(card);
+        });
+      }
+    }
+
+    function flipCard(card, elementData) {
+      if (lockBoard || gameEnded) return;
+      if (card.classList.contains('flipped') || card.classList.contains('matched') || card.classList.contains('revealed')) return;
+
+      card.classList.add('flipped');
+      flippedCards.push({ card, elementData });
+
+      if (flippedCards.length === 2) {
+        moves++;
+        document.getElementById('move-count').innerText = moves;
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      const [first, second] = flippedCards;
+      const isMatch = first.card.dataset.id === second.card.dataset.id;
+
+      if (isMatch) {
+        first.card.classList.add('matched');
+        second.card.classList.add('matched');
+        matchedCount++;
+        document.getElementById('match-count').innerText = matchedCount;
+        flippedCards = [];
+
+        const el = first.elementData;
+        showElementInfo(el);
+        addHistoryTag(el);
+
+        if (matchedCount === totalPairs) {
+          gameEnded = true;
+          document.getElementById('status-msg').innerText = `🎉 恭喜全部過關！總共花了 ${moves} 步！（已保留全翻畫面，點擊「再玩一次」重新開始）`;
+          document.getElementById('status-msg').style.color = '#059669';
+          document.getElementById('reveal-btn').style.display = 'none';
+          document.getElementById('play-again-btn').style.display = 'inline-block';
+        } else {
+          document.getElementById('status-msg').innerText = `✅ 配對成功：${el.symbol} (${el.name})`;
+          document.getElementById('status-msg').style.color = '#16a34a';
+        }
+      } else {
+        lockBoard = true;
+        document.getElementById('status-msg').innerText = '❌ 配對失敗，即將蓋牌...';
+        document.getElementById('status-msg').style.color = '#dc2626';
+
+        setTimeout(() => {
+          if (gameEnded) return;
+          first.card.classList.remove('flipped');
+          second.card.classList.remove('flipped');
+          flippedCards = [];
+          lockBoard = false;
+          document.getElementById('status-msg').innerText = '請繼續翻牌配對';
+          document.getElementById('status-msg').style.color = '#475569';
+        }, 900);
+      }
+    }
+
+    function revealAllAnswers() {
+      if (gameEnded) return;
+      gameEnded = true;
+      lockBoard = true;
+      flippedCards = [];
+
+      const allCards = document.querySelectorAll('.card, .cube-card');
+      allCards.forEach(card => {
+        if (!card.classList.contains('matched')) {
+          card.classList.remove('flipped');
+          card.classList.add('revealed');
+        }
+      });
+
+      currentSelectedElements.forEach(el => addHistoryTag(el));
+      if (currentSelectedElements.length > 0) {
+        showElementInfo(currentSelectedElements[0]);
+      }
+
+      document.getElementById('status-msg').innerText = '👀 已為你公布全部答案！（綠色為已配對、黃色為揭曉答案，點擊右側元素可看性質）';
+      document.getElementById('status-msg').style.color = '#d97706';
+      document.getElementById('reveal-btn').style.display = 'none';
+      document.getElementById('play-again-btn').style.display = 'inline-block';
+    }
+
+    function showElementInfo(el) {
+      document.getElementById('info-placeholder').style.display = 'none';
+      const detailDiv = document.getElementById('element-detail');
+      detailDiv.style.display = 'block';
+      detailDiv.innerHTML = `
+        <div class="element-badge">
+          <div class="periodic-box">
+            <div class="periodic-num">${el.num}</div>
+            <div class="periodic-sym">${el.symbol}</div>
+            <div class="periodic-mass">${el.mass}</div>
+          </div>
+          <div class="element-titles">
+            <h3>${el.name} <span class="en-name">(${el.en})</span></h3>
+            <div class="category-pill">${el.group}</div>
+          </div>
+        </div>
+        <div class="element-desc">
+          <strong>📌 元素性質與應用：</strong><br>
+          ${el.desc}
+        </div>
+      `;
+    }
+
+    function addHistoryTag(el) {
+      if (unlockedElements.some(item => item.symbol === el.symbol)) return;
+      unlockedElements.push(el);
+      document.getElementById('history-section').style.display = 'block';
+      const tagsContainer = document.getElementById('history-tags');
+      const tag = document.createElement('span');
+      tag.className = 'history-tag';
+      tag.innerText = `${el.symbol} ${el.name}`;
+      tag.onclick = () => showElementInfo(el);
+      tagsContainer.appendChild(tag);
+    }
+  </script>
+</body>
+</html>
